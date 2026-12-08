@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General Software</title>
+  <meta name="description" content="General Software is a group of independent software products, including Lifefolio and Beeptown.">
+  <meta name="theme-color" content="#0f1115">
+  <meta property="og:title" content="General Software">
+  <meta property="og:description" content="A group of independent software products.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1115'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23ffb547'%3EGS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">General Software</div>
+      <h1>We build focused software,<br>one product at a time.</h1>
+      <p class="lede">General Software is a group of independent software products.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="products-title">
+        <h2 id="products-title" class="eyebrow">Our products</h2>
+        <div class="tiles">
+          <a class="tile tile--lifefolio" href="https://lifefolio.art" target="_blank" rel="noopener">
+            <img class="tile-img" src="img/lifefolio.webp" width="1200" height="800" alt="A family looking through a Lifefolio book of a child's drawings" loading="lazy">
+            <span class="tile-body">
+            <span class="tile-domain">lifefolio.art</span>
+            <span class="tile-name">Lifefolio</span>
+            <span class="tile-desc">Keep your family's pictures, stories and voices in a beautiful book.</span>
+            <span class="tile-cta">Visit site <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+          <a class="tile tile--beeptown" href="https://beeptown.app" target="_blank" rel="noopener">
+            <img class="tile-img" src="img/beeptown.webp" width="1200" height="800" alt="Children playing post office with Beeptown and a barcode scanner" loading="lazy">
+            <span class="tile-body">
+            <span class="tile-domain">beeptown.app</span>
+            <span class="tile-name">Beeptown</span>
+            <span class="tile-desc">Pretend play with a real barcode scanner and things from around the house.</span>
+            <span class="tile-cta">Visit site <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- CONTACT DETAILS -->
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="eyebrow">Contact</h2>
+        <dl class="contact-grid">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:info@generalsoftware.com">info@generalsoftware.com</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:+31641730935">06 41 73 09 35</a></dd>
+          </div>
+          <div>
+            <dt>Address</dt>
+            <dd>De Molen 67-2<br>3995 AW Houten<br>The Netherlands</dd>
+          </div>
+          <div>
+            <dt>Company</dt>
+            <dd>General Software B.V.<br>KvK 42212818</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>© <span id="year">2026</span> General Software</span>
+    </footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

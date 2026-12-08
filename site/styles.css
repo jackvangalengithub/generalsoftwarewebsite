@@ -1,0 +1,224 @@
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --text: #15171c;
+  --muted: #5d6370;
+  --line: #e4e0d6;
+  --accent: #e8890c;
+  --lifefolio-a: #f5d0c5;
+  --lifefolio-b: #c9b6f2;
+  --beeptown-a: #bfe8d6;
+  --beeptown-b: #fde58a;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --text: #eef0f4;
+    --muted: #9aa1ae;
+    --line: #262a33;
+    --accent: #ffb547;
+    --lifefolio-a: #4a2a3a;
+    --lifefolio-b: #2d2550;
+    --beeptown-a: #173d33;
+    --beeptown-b: #4a4114;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* Header */
+.brand {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.hero { padding: 56px 0 64px; }
+
+h1 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 48px 0 16px;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin: 0;
+  max-width: 36ch;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+/* Tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tile--lifefolio { background: linear-gradient(135deg, var(--lifefolio-a), var(--lifefolio-b)); }
+.tile--beeptown  { background: linear-gradient(135deg, var(--beeptown-a), var(--beeptown-b)); }
+
+.tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.06), 0 18px 40px rgb(0 0 0 / 0.12);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.tile-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 28px 28px;
+}
+
+.tile-domain {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.tile-name {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.tile-desc { opacity: 0.8; margin-bottom: 16px; }
+
+.tile-cta {
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.tile-cta span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.tile:hover .tile-cta span { transform: translate(3px, -3px); }
+
+/* Contact */
+.contact {
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 0;
+}
+
+.contact-grid dt {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.contact-grid dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-grid a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-grid a:hover { color: var(--text); border-color: var(--accent); }
+
+.foot {
+  margin-top: 64px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .contact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 32px 16px 24px; }
+  .hero { padding: 32px 0 48px; }
+  h1 br { display: none; }
+  .tiles { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tile-cta span { transition: none; }
+  .tile:hover { transform: none; }
+  .tile:hover .tile-cta span { transform: none; }
+}
